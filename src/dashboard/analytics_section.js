@@ -19,7 +19,7 @@ async function updateGraph() {
   const dates = getSortedDatesList(keys);
 
   //Push data onto lists
-  for (let i = 0; i < 10 && i < keys.length; i++) {
+  for (let i = dates.length - 11; i < dates.length; i++) {
     const date = dates[i];
     const date_string = date.getMonth() + 1 + "/" + date.getDate();
 
@@ -90,12 +90,12 @@ function getSortedDatesList(keys) {
     days.push(date.getDate());
   }
 
-  const list_length = days.length;
-  for (let i = 0; i < list_length - 1; i++) {
+  const list_length = dates.length;
+  for (let i = list_length - 1; i > 1; i--) {
     let swap_index = i;
-    for (let j = i + 1; j < list_length; j++) {
-      //Loop though other days. If found day smaller than days[swap_index], swap dates.
-      if (days[j] < days[swap_index]) {
+    for (let j = i - 1; j > 0; j--) {
+      //Loop though other dates. If found day smaller than dates[swap_index], swap dates.
+      if (dates[j] > dates[swap_index]) {
         swap_index = j;
       }
     }
